@@ -3,7 +3,7 @@
 ## Colocar no ar (Vercel)
 1. Suba esta pasta para um repositorio no GitHub e importe na Vercel (Add New > Project).
 2. No projeto, aba **Storage**: conecte **Upstash Redis** (guarda os textos, precos, cores) e **Blob** (guarda fotos e videos).
-3. Em **Settings > Environment Variables** crie `ADMIN_PASSWORD` com a senha do admin (e, se quiser, `ADMIN_SECRET` com um texto aleatorio longo).
+3. A senha inicial do admin e `Fronteir@0109`. Depois de entrar em `/admin`, troque em **Trocar senha do admin** (precisa do Redis conectado). Opcional: variavel `ADMIN_SECRET` com um texto aleatorio longo.
 4. Faca o Deploy. O site fica em `/` e o admin em `/admin`.
 
 Alteracoes salvas no admin aparecem no site na hora (a pagina e gerada a cada acesso).

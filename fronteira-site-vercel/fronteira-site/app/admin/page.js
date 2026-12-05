@@ -22,7 +22,7 @@ return <div style={{display:'flex',flexWrap:'wrap'}}><div style={{flex:'1 1 380p
 {t=='color'&&<input type="color" value={g(c,p)} onChange={e=>set(p,e.target.value)} style={{...I,height:40,padding:2}}/>}
 {t=='text'&&<input style={I} value={g(c,p)} onChange={e=>set(p,e.target.value)}/>}
 {t=='area'&&<textarea rows={4} style={I} value={g(c,p)} onChange={e=>set(p,e.target.value)}/>}
-{t=='file'&&<input type="file" accept="image/*,video/*" style={I} onChange={e=>up(p,e.target.files[0])}/>}</div>})}<Agenda c={c}/></div>
+{t=='file'&&<input type="file" accept="image/*,video/*" style={I} onChange={e=>up(p,e.target.files[0])}/>}</div>})}<Agenda c={c}/><Senha/></div>
 <iframe key={v} src={'/?v='+v} style={{flex:'1 1 420px',height:'100vh',border:0,background:'#000'}}/></div>}
 
 function Agenda({c}){const [S,setS]=useState({}),[d,setD]=useState(''),[s,setSec]=useState('neon'),[m,setM]=useState('');
@@ -37,3 +37,10 @@ return <div style={{marginTop:30,paddingTop:10,borderTop:'2px solid #f2b705'}}><
 <select value={s} onChange={e=>setSec(e.target.value)} style={I}><option value="neon">Paintball Neon</option><option value="tradicional">Paintball Tradicional</option></select>
 <div>{hs.map(t=><button key={t} onClick={()=>tog(t)} style={B(bl.includes(t)||bl.includes('*'))}>{t}{bl.includes(t)?' (ocupado)':''}</button>)}<button onClick={()=>tog('*')} style={B(bl.includes('*'))}>{bl.includes('*')?'Dia lotado (liberar)':'Marcar dia lotado'}</button></div>
 <p>{m}</p>{Object.keys(S).sort().map(k=><div key={k} style={{fontSize:14,margin:'4px 0'}}><b>{k.split('-').reverse().join('/')}</b>{Object.entries(S[k]).map(([q,a])=>' · '+(q=='neon'?'Neon':'Tradicional')+': '+(a.includes('*')?'DIA LOTADO':a.join(', '))).join('')}</div>)}</div>}
+
+function Senha(){const [a,setA]=useState(''),[n,setN]=useState(''),[m,setM]=useState('');
+const go=async()=>{const r=await fetch('/api/password',{method:'POST',body:JSON.stringify({atual:a,nova:n})});const j=await r.json().catch(()=>({}));setM(r.ok?'Senha trocada! Use a nova senha no próximo login.':(j.error||'Erro ao trocar a senha'));if(r.ok){setA('');setN('')}};
+return <div style={{marginTop:30,paddingTop:10,borderTop:'2px solid #f2b705',paddingBottom:40}}><h3 style={{color:'#f2b705'}}>Trocar senha do admin</h3>
+<input type="password" placeholder="Senha atual" value={a} onChange={e=>setA(e.target.value)} style={I}/>
+<input type="password" placeholder="Nova senha (mínimo 6 caracteres)" value={n} onChange={e=>setN(e.target.value)} style={I}/>
+<button onClick={go} style={{...I,background:'#f2b705',color:'#000',fontWeight:700}}>Trocar senha</button><p>{m}</p></div>}
