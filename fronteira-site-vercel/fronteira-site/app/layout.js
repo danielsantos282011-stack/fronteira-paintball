@@ -1,0 +1,1 @@
+export const metadata={title:'Admin - Fronteira Paintball'};export default function L({children}){return <html lang="pt-BR"><body style={{margin:0,background:'#111',color:'#eee',fontFamily:'system-ui'}}>{children}</body></html>}

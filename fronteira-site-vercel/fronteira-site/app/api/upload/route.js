@@ -1,0 +1,2 @@
+import {handleUpload} from '@vercel/blob/client';import {NextResponse} from 'next/server';import {isAdmin} from '../../../lib/store';
+export async function POST(req){if(!isAdmin(req))return NextResponse.json({},{status:401});const body=await req.json();try{return NextResponse.json(await handleUpload({body,request:req,onBeforeGenerateToken:async()=>({allowedContentTypes:['image/*','video/*'],addRandomSuffix:true}),onUploadCompleted:async()=>{}}))}catch(e){return NextResponse.json({error:e.message},{status:400})}}
